@@ -7,3 +7,14 @@ This is a fictional design prototype only. It has no real user accounts, video s
 GitHub Pages workflow is configured in .github/workflows/pages.yml. Enable Pages with **GitHub Actions** as the build and deployment source in repository Settings → Pages if it is not already enabled.
 
 Deployment source: GitHub Actions.
+
+## AI Originals — development documents
+
+- [Sara character bible](docs/CHARACTER-BIBLE-SARA.md)
+- [Midnight in Monaco — pilot script](docs/MIDNIGHT-IN-MONACO-EPISODE-1.md)
+- [Intimate scene expansion](docs/MIDNIGHT-IN-MONACO-INTIMATE-SCENES.md)
+- [Scene continuation](docs/MIDNIGHT-IN-MONACO-SCENE-CONTINUATION.md)
+- [Ten-frame storyboard prompts](docs/MIDNIGHT-IN-MONACO-STORYBOARD-PROMPTS.md)
+- [AI content and rights plan](docs/AI-CONTENT-PLAN.md)
+
+All stories and characters are fictional AI concepts. No finished film is included in this repository yet. Confirm commercial-use and redistribution rights before publishing generated assets.
