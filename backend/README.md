@@ -20,7 +20,7 @@ The server binds to 127.0.0.1:4100 by default.
 
 - `GET /health` — process health
 - `GET /api/status` — implementation readiness
-- `GET /api/catalog` — published catalogue (currently empty in-memory demo)
+- `GET /api/catalog` — published catalogue (PostgreSQL when configured; empty demo fallback otherwise)
 - `GET /api/catalog/:slug` — published title lookup
 - `GET /api/admin/readiness` — protected and returns 503 until a trusted identity provider is configured
 - `POST /api/admin/titles` — protected; after trusted authentication and PostgreSQL are configured, creates a draft only (never publishes)
@@ -35,9 +35,9 @@ Run `npm test`. Tests cover publication approval checks, empty catalogue behavio
 
 ## Current limitations
 
-This is a scaffold, not a production service. The catalogue reads published titles from PostgreSQL when configured and otherwise uses an empty in-memory demo list. Admin endpoints fail closed until trusted authentication is configured. The title-creation handler validates metadata and creates drafts only when both authentication and PostgreSQL are available. No database is provisioned or migrated, and no user accounts, trusted authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented.
+This is a scaffold, not a production service. The catalogue reads published titles from PostgreSQL when configured and otherwise uses an empty in-memory demo list. Admin endpoints fail closed until trusted authentication is configured. The title-creation handler validates metadata and creates drafts only when both authentication and PostgreSQL are available. No database is provisioned or migrated, and no user accounts, trusted authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented. An append-only editorial-review repository is prepared but is not exposed through routes until trusted reviewer authentication is available.
 
-The authorization boundary does not trust role claims from request headers or bodies. A future identity integration must validate token signature, issuer, audience, and expiry, and retrieve roles from a trusted server-side source.
+The authorization boundary does not trust role claims from request headers or bodies. See `docs/identity-and-roles.md` for the required OIDC, role, audit, and activation contract; it is a design document, not a live identity integration. A future identity integration must validate token signature, issuer, audience, and expiry, and retrieve roles from a trusted server-side source.
 
 The Nureta module is only a provider boundary. It makes no requests. Provider terms must be reviewed specifically for commercial redistribution through a subscription streaming service; personal-use generation rights are not sufficient evidence.
 
