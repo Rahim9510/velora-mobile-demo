@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import Fastify from "fastify";
-import { canPublish, assertPublishable } from "../src/domain/catalog.js";
+import { canPublish, assertPublishable, validateCreateTitle } from "../src/domain/catalog.js";
 import { registerCatalogRoutes } from "../src/routes/catalog.js";
 import { registerAdminRoutes } from "../src/routes/admin.js";
 
@@ -38,6 +38,39 @@ test("publication gate rejects each missing review independently", () => {
   for (const key of keys) {
     assert.equal(canPublish({ ...approvedReview, [key]: false }), false, key);
   }
+});
+
+test("title metadata validator normalizes valid input", () => {
+  const result = validateCreateTitle({
+    title: "  Pilot Episode  ",
+    slug: "pilot-episode",
+    synopsis: "A short editorial synopsis.",
+  });
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.value.title, "Pilot Episode");
+    assert.equal(result.value.languageCode, "en");
+    assert.equal(result.value.releaseAt, null);
+  }
+});
+
+test("title metadata validator rejects malformed and oversized input", () => {
+  const result = validateCreateTitle({
+    title: "",
+    slug: "Not A Slug",
+    synopsis: "x".repeat(5001),
+    languageCode: "english",
+    releaseAt: "not-a-date",
+  });
+  assert.equal(result.ok, false);
+  if (!result.ok) assert.equal(result.errors.length, 5);
+});
+
+test("title metadata validator rejects non-object bodies", () => {
+  assert.deepEqual(validateCreateTitle([]), {
+    ok: false,
+    errors: ["body_must_be_object"],
+  });
 });
 
 test("catalogue exposes no unpublished titles and returns 404 for unknown slugs", async () => {
