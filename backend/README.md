@@ -22,16 +22,18 @@ The server binds to 127.0.0.1:4100 by default.
 - `GET /api/status` — implementation readiness
 - `GET /api/catalog` — published catalogue (currently empty in-memory demo)
 - `GET /api/catalog/:slug` — published title lookup
-- `GET /api/admin/readiness` — returns 503 until authentication is implemented
-- `POST /api/admin/titles` — returns 503 until authentication and persistence are implemented
+- `GET /api/admin/readiness` — protected and returns 503 until a trusted identity provider is configured
+- `POST /api/admin/titles` — protected and returns 503 until identity and persistent storage are configured
 
 ## Automated tests
 
-Run `npm test`. Tests cover the publication gate, empty catalogue behavior, missing-title responses, and the admin routes' fail-closed behavior. The tests are committed but have not yet been executed in a configured Node.js environment.
+Run `npm test`. Tests cover publication approval checks, empty catalogue behavior, missing-title responses, and the admin routes' fail-closed behavior, including rejection of spoofed role headers. The tests are committed but have not yet been executed in a configured Node.js environment.
 
 ## Current limitations
 
-This is a scaffold, not a production service. The catalogue currently reads from an empty in-memory list. The admin endpoints fail closed. No database, user accounts, authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented.
+This is a scaffold, not a production service. The catalogue currently reads from an empty in-memory list. The admin endpoints fail closed. No database, user accounts, trusted authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented.
+
+The authorization boundary does not trust role claims from request headers or bodies. A future identity integration must validate token signature, issuer, audience, and expiry, and retrieve roles from a trusted server-side source.
 
 The Nureta module is only a provider boundary. It makes no requests. Provider terms must be reviewed specifically for commercial redistribution through a subscription streaming service; personal-use generation rights are not sufficient evidence.
 
