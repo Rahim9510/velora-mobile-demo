@@ -23,7 +23,7 @@ The server binds to 127.0.0.1:4100 by default.
 - `GET /api/catalog` — published catalogue (currently empty in-memory demo)
 - `GET /api/catalog/:slug` — published title lookup
 - `GET /api/admin/readiness` — protected and returns 503 until a trusted identity provider is configured
-- `POST /api/admin/titles` — protected and returns 503 until identity and persistent storage are configured
+- `POST /api/admin/titles` — protected; after trusted authentication and PostgreSQL are configured, creates a draft only (never publishes)
 
 ## Optional PostgreSQL setup
 
@@ -35,7 +35,7 @@ Run `npm test`. Tests cover publication approval checks, empty catalogue behavio
 
 ## Current limitations
 
-This is a scaffold, not a production service. The catalogue currently reads from an empty in-memory list. The admin endpoints fail closed. No database is provisioned or migrated, and no user accounts, trusted authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented.
+This is a scaffold, not a production service. The catalogue reads published titles from PostgreSQL when configured and otherwise uses an empty in-memory demo list. Admin endpoints fail closed until trusted authentication is configured. The title-creation handler validates metadata and creates drafts only when both authentication and PostgreSQL are available. No database is provisioned or migrated, and no user accounts, trusted authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented.
 
 The authorization boundary does not trust role claims from request headers or bodies. A future identity integration must validate token signature, issuer, audience, and expiry, and retrieve roles from a trusted server-side source.
 
