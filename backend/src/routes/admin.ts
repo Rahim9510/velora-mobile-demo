@@ -1,19 +1,21 @@
 import type { FastifyInstance } from "fastify";
+import { requireAdmin } from "../security/auth.js";
 
 export async function registerAdminRoutes(app: FastifyInstance): Promise<void> {
-  // These endpoints intentionally fail closed until real authentication,
-  // authorization, audit logging, and database persistence are implemented.
-  app.get("/api/admin/readiness", async (_request, reply) => {
-    return reply.code(503).send({
-      error: "admin_not_configured",
-      message: "Admin access is disabled until authentication and role-based authorization are implemented.",
-    });
-  });
+  app.get("/api/admin/readiness", {
+    preHandler: requireAdmin,
+  }, async () => ({
+    ok: true,
+    message: "Admin identity verified.",
+  }));
 
-  app.post("/api/admin/titles", async (_request, reply) => {
+  app.post("/api/admin/titles", {
+    preHandler: requireAdmin,
+  }, async (_request, reply) => {
+    // Persistence and publication workflow are not implemented yet.
     return reply.code(503).send({
-      error: "admin_not_configured",
-      message: "Title creation is unavailable until authenticated admin access and persistent storage are configured.",
+      error: "admin_storage_not_configured",
+      message: "Title creation requires persistent storage and editorial workflow.",
     });
   });
 }
