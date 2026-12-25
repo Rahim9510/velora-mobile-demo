@@ -25,6 +25,10 @@ The server binds to 127.0.0.1:4100 by default.
 - `GET /api/admin/readiness` — returns 503 until authentication is implemented
 - `POST /api/admin/titles` — returns 503 until authentication and persistence are implemented
 
+## Automated tests
+
+Run `npm test`. Tests cover the publication gate, empty catalogue behavior, missing-title responses, and the admin routes' fail-closed behavior. The tests are committed but have not yet been executed in a configured Node.js environment.
+
 ## Current limitations
 
 This is a scaffold, not a production service. The catalogue currently reads from an empty in-memory list. The admin endpoints fail closed. No database, user accounts, authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented.
