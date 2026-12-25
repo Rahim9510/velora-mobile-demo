@@ -1,6 +1,11 @@
 name: VELORA backend checks
 
 on:
+  push:
+    branches: [backend-foundation]
+    paths:
+      - "backend/**"
+      - ".github/workflows/velora-backend-checks.yml"
   workflow_dispatch:
 
 permissions:
