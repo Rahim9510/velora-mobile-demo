@@ -14,6 +14,7 @@ Deployment source: GitHub Actions.
 - [Midnight in Monaco — pilot script](docs/MIDNIGHT-IN-MONACO-EPISODE-1.md)
 - [Intimate scene expansion](docs/MIDNIGHT-IN-MONACO-INTIMATE-SCENES.md)
 - [Scene continuation](docs/MIDNIGHT-IN-MONACO-SCENE-CONTINUATION.md)
+- [Episode 2 — Room 1704](docs/MIDNIGHT-IN-MONACO-EPISODE-2.md)
 - [Ten-frame storyboard prompts](docs/MIDNIGHT-IN-MONACO-STORYBOARD-PROMPTS.md)
 - [AI content and rights plan](docs/AI-CONTENT-PLAN.md)
 
