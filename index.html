@@ -16,16 +16,45 @@ footer{padding:26px 0;text-align:center;border-top:1px solid var(--line);color:#
 .overlay{position:fixed;inset:0;background:#050407eF;display:none;place-items:center;padding:18px;z-index:10}.overlay.open{display:grid}.dialog{width:min(620px,100%);max-height:88vh;overflow:auto;background:#171119;border:1px solid #745368;border-radius:16px;padding:24px;box-shadow:0 20px 80px #000b}.dialog-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.close{background:transparent;color:#fff;border:1px solid #745368;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}.dialog .art{border-radius:10px;min-height:170px;margin:15px 0}.gate{position:fixed;inset:0;background:#09090bf5;display:grid;place-items:center;padding:22px;z-index:20}.gatebox{max-width:430px;background:#19141a;border:1px solid #745368;border-radius:15px;padding:26px;text-align:center}.gatebox p{font-size:14px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tools{grid-template-columns:minmax(220px,1fr) auto;align-items:center}.art{min-height:190px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* VELORA visual refresh */
+body{background:radial-gradient(ellipse at 75% 4%,#392330 0,transparent 34%),radial-gradient(ellipse at 8% 30%,#21151f 0,transparent 30%),var(--bg)}
+header{border-bottom-color:#59404d}
+.logo{ text-shadow:0 0 24px #d8b77a38 }
+.hero{padding-top:clamp(54px,9vw,100px)}
+.hero:before{content:"";display:block;width:68px;height:2px;background:var(--gold);margin-bottom:20px;box-shadow:0 0 18px #d8b77a88}
+h1{max-width:760px;text-wrap:balance}
+.lead{line-height:1.7;color:#e0d4db}
+.feature{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 24px 70px #0005}
+.feature:after{content:"VELORA";position:absolute;right:-12px;bottom:-48px;z-index:-1;font:bold clamp(70px,17vw,160px) Georgia;letter-spacing:8px;color:#ffffff0a}
+.feature .btn{margin-top:16px}
+section{scroll-margin-top:100px}
+.section-head h2{margin-bottom:8px}
+.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-4px);border-color:#a47b8e;box-shadow:0 16px 38px #0005}
+.art{position:relative;overflow:hidden}
+.art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#09090b66)}
+.art{isolation:isolate}
+.card .art{font-size:clamp(25px,4vw,34px);letter-spacing:.3px}
+.box{box-shadow:0 12px 35px #0003}
+.field:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn{box-shadow:0 5px 18px #d8b77a20;transition:filter .2s,transform .2s}
+.btn:active{transform:translateY(1px)}
+.gatebox{box-shadow:0 24px 80px #0009}
+@media(min-width:650px){.hero{padding-bottom:42px}.feature{padding:48px}.grid{gap:18px}}
+@media(max-width:420px){.wrap{padding:0 15px}header{padding:15px 0}.logo{font-size:23px;letter-spacing:4px}.tag{font-size:10px}.hero{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">VELORA</div><div style="display:flex;gap:8px;align-items:center"><span class="tag">MOBILE DEMO · 18+</span><button class="btn ghost" id="savedJump" type="button">Min lista <span id="savedCount">0</span></button></div></header>
+<header><div class="logo">VELORA</div><div style="display:flex;gap:8px;align-items:center"><span class="tag">18+ · FICTIONAL PREVIEW</span><button class="btn ghost" id="savedJump" type="button">Min lista <span id="savedCount">0</span></button></div></header>
 <main>
-<div class="hero"><small class="eyebrow">STORIES AFTER DARK</small><h1>Stories that<br><span>stay with you.</span></h1><p class="lead">Välkommen till VELORA. Upptäck fiktiva berättelser om passion, hemligheter och oväntade vändningar.</p><button class="btn" id="explore">Utforska katalogen</button>
+<div class="hero"><small class="eyebrow">VELORA ORIGINALS · STORIES AFTER DARK</small><h1>Stories that<br><span>stay with you.</span></h1><p class="lead">Välkommen till VELORA. Upptäck fiktiva berättelser om passion, hemligheter och oväntade vändningar.</p><button class="btn" id="explore">Utforska katalogen</button>
 <div class="feature"><small>FEATURED CONCEPT</small><h2>Velvet Hours</h2><p>”Some secrets only surface after midnight.”</p><span class="tag">ROMANTIC MYSTERY</span> <button class="btn outline" type="button" data-detail="velvet">Upptäck berättelsen</button></div>
 </div>
-<section id="catalog"><div class="section-head"><div><small>YOUR COLLECTION</small><h2>Utvalda berättelser</h2></div><span class="tag">FIKTIV KATALOG</span></div>
+<section id="catalog"><div class="section-head"><div><small>THE VELORA COLLECTION</small><h2>Hitta din nästa berättelse</h2></div><span class="tag">FIKTIV KATALOG</span></div>
 <div class="tools"><input class="field" id="search" type="search" placeholder="Sök berättelser eller genrer…" aria-label="Sök i katalogen"><div class="filters" id="filters" aria-label="Filtrera genre"><button class="chip" data-filter="Alla" aria-pressed="true">Alla</button><button class="chip" data-filter="Romantik" aria-pressed="false">Romantik</button><button class="chip" data-filter="Mystik" aria-pressed="false">Mystik</button><button class="chip" data-filter="Drama" aria-pressed="false">Drama</button></div></div>
 <div class="grid" id="catalogGrid" aria-live="polite"></div></section>
 <section id="watchlist"><div class="section-head"><div><small>YOUR LIST</small><h2>Min lista</h2></div></div><div class="grid" id="savedGrid"><div class="empty">Du har inte sparat några berättelser ännu.</div></div></section>
