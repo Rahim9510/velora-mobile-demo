@@ -25,3 +25,10 @@ The first PostgreSQL migration is `migrations/001_initial_schema.sql`.
 ## Current state
 
 Schema only. No database server is provisioned, no migration has been executed, and the backend does not yet read or write these tables.
+
+
+## Editorial workflow migrations
+
+The optional second migration is `migrations/002_editorial_reviews.sql`. It stores reviewer evidence for five independent checks: rights, participant releases, age/consent, moderation, and platform policy. It is an evidence log, not an automatic publishing switch.
+
+The repository currently supports creating a title as a draft and moving it to review or withdrawn. It intentionally has no method to set a title to published. Publishing must wait for trusted reviewer identity, a complete review record, and a separately authorized publication operation. Do not apply either migration to a production database without a reviewed migration plan and backup.
