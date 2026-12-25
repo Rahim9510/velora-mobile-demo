@@ -86,5 +86,10 @@ $("search").addEventListener("input",render);$("savedJump").onclick=()=>$("watch
 $("enter").onclick=()=>{$("gate").remove();sessionStorage.setItem("velora18","1")};if(sessionStorage.getItem("velora18")==="1")$("gate").remove();
 $("saveFeedback").onclick=()=>{const v=$("feedback").value.trim();if(!v){$("status").textContent="Skriv gärna något innan du sparar.";return}const a=JSON.parse(localStorage.getItem("veloraFeedback")||"[]");a.push({text:v,date:new Date().toISOString()});localStorage.setItem("veloraFeedback",JSON.stringify(a));$("feedback").value="";$("status").textContent="Tack! Feedback sparad lokalt på den här enheten."};
 render();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline-stöd kunde inte aktiveras:", err));
+  });
+}
 </script>
 </body></html>
