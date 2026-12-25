@@ -1,1 +1,16 @@
-{"name":"VELORA Mobile Preview","short_name":"VELORA","start_url":"./","display":"standalone","background_color":"#09090b","theme_color":"#09090b"}
+{
+  "name": "VELORA — Stories After Dark",
+  "short_name": "VELORA",
+  "description": "Upptäck fiktiva berättelser i VELORAs mobila streamingdemo.",
+  "lang": "sv-SE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "portrait",
+  "categories": [
+    "entertainment",
+    "video"
+  ]
+}
