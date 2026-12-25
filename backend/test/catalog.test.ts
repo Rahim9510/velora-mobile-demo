@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import Fastify from "fastify";
-import { canPublish, assertPublishable, validateCreateTitle } from "../src/domain/catalog.js";
+import {
+  canPublish,
+  assertPublishable,
+  validateCreateTitle,
+  evaluateMediaReleaseReadiness,
+  type MediaReleaseReadiness,
+} from "../src/domain/catalog.js";
 import { registerCatalogRoutes } from "../src/routes/catalog.js";
 import { registerAdminRoutes } from "../src/routes/admin.js";
 
@@ -106,4 +112,44 @@ test("admin endpoints remain unavailable until trusted authentication exists", a
   assert.equal(readiness.statusCode, 503);
   assert.equal(create.statusCode, 503);
   await app.close();
+});
+
+const completeMediaReadiness: MediaReleaseReadiness = {
+  assetQuarantined: true,
+  malwareScanPassed: true,
+  sourceChecksumVerified: true,
+  rightsCurrentForTerritoryAndWindow: true,
+  performerAgeAndReleasesVerified: true,
+  independentViewerAgeAssuranceApproved: true,
+  editorialReviewPassed: true,
+  moderationPassed: true,
+  transcodeOutputValidated: true,
+  publisherAuthorized: true,
+};
+
+test("media release gate opens only when every required control is true", () => {
+  assert.deepEqual(evaluateMediaReleaseReadiness(completeMediaReadiness), {
+    ready: true,
+    blockers: [],
+  });
+});
+
+test("media release gate fails closed when any control is false", () => {
+  const requirements = Object.keys(completeMediaReadiness) as (keyof MediaReleaseReadiness)[];
+  for (const requirement of requirements) {
+    const result = evaluateMediaReleaseReadiness({
+      ...completeMediaReadiness,
+      [requirement]: false,
+    });
+    assert.equal(result.ready, false, requirement);
+    assert.deepEqual(result.blockers, [requirement], requirement);
+  }
+});
+
+test("media release gate treats missing and null input as blocked", () => {
+  const result = evaluateMediaReleaseReadiness({});
+  assert.equal(result.ready, false);
+  assert.equal(result.blockers.length, 10);
+  assert.equal(evaluateMediaReleaseReadiness(null).ready, false);
+  assert.equal(evaluateMediaReleaseReadiness(undefined).ready, false);
 });
