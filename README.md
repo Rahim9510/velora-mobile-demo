@@ -13,6 +13,7 @@ Deployment source: GitHub Actions.
 - [Sara character bible](docs/CHARACTER-BIBLE-SARA.md)
 - [Midnight in Monaco — pilot script](docs/MIDNIGHT-IN-MONACO-EPISODE-1.md)
 - [Intimate scene expansion](docs/MIDNIGHT-IN-MONACO-INTIMATE-SCENES.md)
+- [Episode 1 — intimate sequence](docs/MIDNIGHT-IN-MONACO-INTIMATE-SEQUENCE-EP1.md)
 - [Scene continuation](docs/MIDNIGHT-IN-MONACO-SCENE-CONTINUATION.md)
 - [Episode 2 — Room 1704](docs/MIDNIGHT-IN-MONACO-EPISODE-2.md)
 - [Ten-frame storyboard prompts](docs/MIDNIGHT-IN-MONACO-STORYBOARD-PROMPTS.md)
