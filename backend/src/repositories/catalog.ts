@@ -1,5 +1,5 @@
 import type { Pool } from "pg";
-import type { CatalogTitle } from "../domain/catalog.js";
+import type { CatalogTitle, CreateTitleInput } from "../domain/catalog.js";
 
 interface TitleRow {
   id: string;
@@ -23,7 +23,6 @@ function mapTitle(row: TitleRow): CatalogTitle {
   };
 }
 
-/** Read-only public catalogue queries. All values are parameterized. */
 export class PostgresCatalogRepository {
   constructor(private readonly pool: Pool) {}
 
@@ -48,6 +47,28 @@ export class PostgresCatalogRepository {
          AND (release_at IS NULL OR release_at <= now())
        LIMIT 1`,
       [slug],
+    );
+    return result.rows[0] ? mapTitle(result.rows[0]) : null;
+  }
+
+  /** New titles are always drafts; this method cannot publish content. */
+  async createDraft(input: Required<CreateTitleInput>): Promise<CatalogTitle> {
+    const result = await this.pool.query<TitleRow>(
+      `INSERT INTO titles (slug, title, synopsis, language_code, status, release_at)
+       VALUES ($1, $2, $3, $4, 'draft', $5)
+       RETURNING id, slug, title, synopsis, language_code, status, release_at`,
+      [input.slug, input.title, input.synopsis, input.languageCode, input.releaseAt],
+    );
+    return mapTitle(result.rows[0]);
+  }
+
+  async updateStatus(id: string, status: "review" | "withdrawn"): Promise<CatalogTitle | null> {
+    const result = await this.pool.query<TitleRow>(
+      `UPDATE titles
+       SET status = $2, updated_at = now()
+       WHERE id = $1 AND status IN ('draft', 'review', 'published')
+       RETURNING id, slug, title, synopsis, language_code, status, release_at`,
+      [id, status],
     );
     return result.rows[0] ? mapTitle(result.rows[0]) : null;
   }
