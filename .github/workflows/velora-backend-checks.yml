@@ -2,7 +2,7 @@ name: VELORA backend checks
 
 on:
   push:
-    branches: [backend-foundation, feat/media-release-gates]
+    branches: [backend-foundation, feat/media-release-gates, feat/upload-intent-validation]
     paths:
       - "backend/**"
       - ".github/workflows/velora-backend-checks.yml"
