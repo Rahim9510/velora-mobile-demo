@@ -25,13 +25,17 @@ The server binds to 127.0.0.1:4100 by default.
 - `GET /api/admin/readiness` — protected and returns 503 until a trusted identity provider is configured
 - `POST /api/admin/titles` — protected and returns 503 until identity and persistent storage are configured
 
+## Optional PostgreSQL setup
+
+A PostgreSQL pool is created only when `DATABASE_URL` is set in the local environment. The example file leaves it blank. No hosted database is created, and no migration is run automatically. The status endpoint reports configuration separately from actual connectivity. Use TLS with certificate verification when connecting to a remote database.
+
 ## Automated tests
 
 Run `npm test`. Tests cover publication approval checks, empty catalogue behavior, missing-title responses, and the admin routes' fail-closed behavior, including rejection of spoofed role headers. The tests are committed but have not yet been executed in a configured Node.js environment.
 
 ## Current limitations
 
-This is a scaffold, not a production service. The catalogue currently reads from an empty in-memory list. The admin endpoints fail closed. No database, user accounts, trusted authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented.
+This is a scaffold, not a production service. The catalogue currently reads from an empty in-memory list. The admin endpoints fail closed. No database is provisioned or migrated, and no user accounts, trusted authentication, age assurance, payment processing, content storage, video delivery, moderation console, or external provider calls are implemented.
 
 The authorization boundary does not trust role claims from request headers or bodies. A future identity integration must validate token signature, issuer, audience, and expiry, and retrieve roles from a trusted server-side source.
 
