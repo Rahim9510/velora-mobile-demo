@@ -54,14 +54,19 @@ test("catalogue exposes no unpublished titles and returns 404 for unknown slugs"
   await app.close();
 });
 
-test("admin endpoints remain unavailable until authentication is implemented", async () => {
+test("admin endpoints remain unavailable until trusted authentication exists", async () => {
   const app = Fastify();
   await registerAdminRoutes(app);
 
-  const readiness = await app.inject({ method: "GET", url: "/api/admin/readiness" });
+  const readiness = await app.inject({
+    method: "GET",
+    url: "/api/admin/readiness",
+    headers: { "x-user-role": "admin" },
+  });
   const create = await app.inject({
     method: "POST",
     url: "/api/admin/titles",
+    headers: { "x-user-role": "admin" },
     payload: { title: "Test" },
   });
 
