@@ -1,8 +1,9 @@
 -- VELORA initial relational model.
 -- Apply only to a newly provisioned PostgreSQL database after review.
--- Never store identity-document images, payment-card data, or raw provider secrets here.
+-- Never store identity-document images, payment-card data, or raw provider secrets.
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS citext;
 
 CREATE TYPE account_status AS ENUM ('pending', 'active', 'suspended', 'closed');
 CREATE TYPE age_check_status AS ENUM ('pending', 'passed', 'failed', 'expired', 'review_required');
@@ -113,6 +114,3 @@ CREATE TABLE audit_events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX audit_events_created_at_idx ON audit_events(created_at DESC);
-
--- Email uses CITEXT for case-insensitive uniqueness.
-CREATE EXTENSION IF NOT EXISTS citext;
