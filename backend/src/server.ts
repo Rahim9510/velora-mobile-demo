@@ -1,4 +1,6 @@
 import Fastify from "fastify";
+import { registerCatalogRoutes } from "./routes/catalog.js";
+import { registerAdminRoutes } from "./routes/admin.js";
 
 const app = Fastify({ logger: true });
 
@@ -22,6 +24,9 @@ app.get("/api/status", async () => ({
   videoDelivery: { configured: false },
   externalProviders: { enabled: false, dryRun: true },
 }));
+
+await registerCatalogRoutes(app);
+await registerAdminRoutes(app);
 
 app.setNotFoundHandler(async (_request, reply) => {
   return reply.code(404).send({ error: "not_found" });
