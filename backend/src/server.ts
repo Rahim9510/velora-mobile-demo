@@ -58,7 +58,7 @@ app.get("/api/status", async () => {
 });
 
 await registerCatalogRoutes(app, database);
-await registerAdminRoutes(app);
+await registerAdminRoutes(app, database);
 
 app.setNotFoundHandler(async (_request, reply) => {
   return reply.code(404).send({ error: "not_found" });
