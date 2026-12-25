@@ -59,6 +59,7 @@ section{scroll-margin-top:100px}
 <div class="grid" id="catalogGrid" aria-live="polite"></div></section>
 <section id="watchlist"><div class="section-head"><div><small>YOUR LIST</small><h2>Min lista</h2></div></div><div class="grid" id="savedGrid"><div class="empty">Du har inte sparat några berättelser ännu.</div></div></section>
 <section class="box" id="installApp"><small>TA VELORA MED DIG</small><h2>Installera VELORA</h2><p>Öppna prototypen som en app från hemskärmen. På iPhone: tryck på Dela i Safari och välj ”Lägg till på hemskärmen”. På andra enheter kan installationsknappen visas här när webbläsaren stöder den.</p><button class="btn" id="installButton" type="button">Installera VELORA</button><p class="notice" id="installStatus" role="status">Installationen är valfri. VELORA är fortfarande en prototyp.</p></section>
+<section class="box" id="privacyTools"><small>PRIVACY & CONTROL</small><h2>Din data, dina val</h2><p>Den här prototypen sparar endast din sparade lista och feedback lokalt i webbläsaren. Informationen skickas inte till någon VELORA-server eftersom någon sådan backend ännu inte är ansluten.</p><div class="card-actions"><button class="btn outline" id="exportData" type="button">Exportera mina data</button><button class="btn ghost" id="deleteData" type="button">Radera lokal data</button></div><p class="notice" id="privacyStatus" role="status">Du kan när som helst exportera eller radera dessa lokala uppgifter.</p></section>
 <section><small>TEST LAB</small><h2>Din feedback</h2><div class="box"><label for="feedback">Vad ska vi förbättra?</label><input class="field" id="feedback" placeholder="Skriv feedback"><button class="btn" id="saveFeedback" type="button">Spara feedback</button><p id="status" role="status">Feedback sparas endast i din webbläsare.</p></div></section>
 <section class="box notice"><b>Om denna version</b><p>VELORA är just nu en design- och funktionsprototyp med helt fiktiva berättelser. Inga riktiga filmer, användarkonton, prenumerationer, betalningar eller extern åldersverifiering är anslutna. 18+-rutan är endast en självbekräftelse och verifierar inte ålder.</p></section>
 </main><footer>VELORA · Fictional mobile preview</footer>
@@ -87,6 +88,33 @@ $("search").addEventListener("input",render);$("savedJump").onclick=()=>$("watch
 $("enter").onclick=()=>{$("gate").remove();sessionStorage.setItem("velora18","1")};if(sessionStorage.getItem("velora18")==="1")$("gate").remove();
 $("saveFeedback").onclick=()=>{const v=$("feedback").value.trim();if(!v){$("status").textContent="Skriv gärna något innan du sparar.";return}const a=JSON.parse(localStorage.getItem("veloraFeedback")||"[]");a.push({text:v,date:new Date().toISOString()});localStorage.setItem("veloraFeedback",JSON.stringify(a));$("feedback").value="";$("status").textContent="Tack! Feedback sparad lokalt på den här enheten."};
 render();
+const exportDataButton = $("exportData");
+if (exportDataButton) {
+  exportDataButton.addEventListener("click", () => {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      savedStories: JSON.parse(localStorage.getItem("veloraSaved") || "[]"),
+      feedback: JSON.parse(localStorage.getItem("veloraFeedback") || "[]")
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "velora-my-data.json";
+    link.click();
+    URL.revokeObjectURL(url);
+    $("privacyStatus").textContent = "Din dataexport har skapats på den här enheten.";
+  });
+  $("deleteData").addEventListener("click", () => {
+    if (!window.confirm("Radera din sparade lista och feedback från den här webbläsaren?")) return;
+    localStorage.removeItem("veloraSaved");
+    localStorage.removeItem("veloraFeedback");
+    saved = [];
+    render();
+    $("privacyStatus").textContent = "Din lokala lista och feedback har raderats från den här webbläsaren.";
+  });
+}
+
 let installPrompt = null;
 const installButton = $("installButton");
 if (installButton) {
