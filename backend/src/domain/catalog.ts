@@ -95,3 +95,45 @@ export function assertPublishable(review: PublicationReview): void {
     throw new Error("Publication blocked: all rights, release, age/consent, moderation, and platform-policy checks must pass.");
   }
 }
+
+
+/**
+ * Fail-closed readiness check for a media asset before publication.
+ * This is a pure domain rule only; it does not verify evidence or authenticate
+ * a publisher. Trusted services must supply these facts after verification.
+ */
+export interface MediaReleaseReadiness {
+  assetQuarantined: boolean;
+  malwareScanPassed: boolean;
+  sourceChecksumVerified: boolean;
+  rightsCurrentForTerritoryAndWindow: boolean;
+  performerAgeAndReleasesVerified: boolean;
+  independentViewerAgeAssuranceApproved: boolean;
+  editorialReviewPassed: boolean;
+  moderationPassed: boolean;
+  transcodeOutputValidated: boolean;
+  publisherAuthorized: boolean;
+}
+
+const MEDIA_RELEASE_REQUIREMENTS: ReadonlyArray<keyof MediaReleaseReadiness> = [
+  "assetQuarantined",
+  "malwareScanPassed",
+  "sourceChecksumVerified",
+  "rightsCurrentForTerritoryAndWindow",
+  "performerAgeAndReleasesVerified",
+  "independentViewerAgeAssuranceApproved",
+  "editorialReviewPassed",
+  "moderationPassed",
+  "transcodeOutputValidated",
+  "publisherAuthorized",
+];
+
+/** Missing, false, or non-boolean checks all block publication. */
+export function evaluateMediaReleaseReadiness(
+  input: Partial<MediaReleaseReadiness> | null | undefined,
+): { ready: boolean; blockers: (keyof MediaReleaseReadiness)[] } {
+  const blockers = MEDIA_RELEASE_REQUIREMENTS.filter(
+    (requirement) => input?.[requirement] !== true,
+  );
+  return { ready: blockers.length === 0, blockers };
+}
