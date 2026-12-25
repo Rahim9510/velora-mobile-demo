@@ -8,7 +8,8 @@ const host = process.env.HOST ?? "127.0.0.1";
 app.get("/health", async () => ({
   ok: true,
   service: "velora-backend",
-  mode: process.env.DRY_RUN === "false" ? "provider-disabled-by-default" : "dry-run",
+  mode: "dry-run",
+  externalProviderCalls: "disabled",
 }));
 
 app.get("/api/status", async () => ({
