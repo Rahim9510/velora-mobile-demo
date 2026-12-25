@@ -58,6 +58,7 @@ section{scroll-margin-top:100px}
 <div class="tools"><input class="field" id="search" type="search" placeholder="Sök berättelser eller genrer…" aria-label="Sök i katalogen"><div class="filters" id="filters" aria-label="Filtrera genre"><button class="chip" data-filter="Alla" aria-pressed="true">Alla</button><button class="chip" data-filter="Romantik" aria-pressed="false">Romantik</button><button class="chip" data-filter="Mystik" aria-pressed="false">Mystik</button><button class="chip" data-filter="Drama" aria-pressed="false">Drama</button></div></div>
 <div class="grid" id="catalogGrid" aria-live="polite"></div></section>
 <section id="watchlist"><div class="section-head"><div><small>YOUR LIST</small><h2>Min lista</h2></div></div><div class="grid" id="savedGrid"><div class="empty">Du har inte sparat några berättelser ännu.</div></div></section>
+<section class="box" id="installApp"><small>TA VELORA MED DIG</small><h2>Installera VELORA</h2><p>Öppna prototypen som en app från hemskärmen. På iPhone: tryck på Dela i Safari och välj ”Lägg till på hemskärmen”. På andra enheter kan installationsknappen visas här när webbläsaren stöder den.</p><button class="btn" id="installButton" type="button">Installera VELORA</button><p class="notice" id="installStatus" role="status">Installationen är valfri. VELORA är fortfarande en prototyp.</p></section>
 <section><small>TEST LAB</small><h2>Din feedback</h2><div class="box"><label for="feedback">Vad ska vi förbättra?</label><input class="field" id="feedback" placeholder="Skriv feedback"><button class="btn" id="saveFeedback" type="button">Spara feedback</button><p id="status" role="status">Feedback sparas endast i din webbläsare.</p></div></section>
 <section class="box notice"><b>Om denna version</b><p>VELORA är just nu en design- och funktionsprototyp med helt fiktiva berättelser. Inga riktiga filmer, användarkonton, prenumerationer, betalningar eller extern åldersverifiering är anslutna. 18+-rutan är endast en självbekräftelse och verifierar inte ålder.</p></section>
 </main><footer>VELORA · Fictional mobile preview</footer>
@@ -86,6 +87,34 @@ $("search").addEventListener("input",render);$("savedJump").onclick=()=>$("watch
 $("enter").onclick=()=>{$("gate").remove();sessionStorage.setItem("velora18","1")};if(sessionStorage.getItem("velora18")==="1")$("gate").remove();
 $("saveFeedback").onclick=()=>{const v=$("feedback").value.trim();if(!v){$("status").textContent="Skriv gärna något innan du sparar.";return}const a=JSON.parse(localStorage.getItem("veloraFeedback")||"[]");a.push({text:v,date:new Date().toISOString()});localStorage.setItem("veloraFeedback",JSON.stringify(a));$("feedback").value="";$("status").textContent="Tack! Feedback sparad lokalt på den här enheten."};
 render();
+let installPrompt = null;
+const installButton = $("installButton");
+if (installButton) {
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+    $("installStatus").textContent = "Din webbläsare kan installera VELORA.";
+  });
+  installButton.addEventListener("click", async () => {
+    if (!installPrompt) {
+      $("installStatus").textContent = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+        ? "På iPhone: tryck på Dela-symbolen i Safari och välj Lägg till på hemskärmen."
+        : "Installationsalternativet visas när webbläsaren stöder det. Du kan fortsätta använda VELORA i webbläsaren.";
+      return;
+    }
+    installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    $("installStatus").textContent = choice.outcome === "accepted"
+      ? "Installationen har godkänts i webbläsaren."
+      : "Installationen avbröts. Du kan fortsätta i webbläsaren.";
+    installPrompt = null;
+    installButton.hidden = true;
+  });
+  if (!("onbeforeinstallprompt" in window)) {
+    installButton.textContent = "Visa installationshjälp";
+  }
+}
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline-stöd kunde inte aktiveras:", err));
