@@ -51,3 +51,10 @@ No public endpoint should expose drafts, reviewer notes, user identifiers, stora
 - [ ] Complete privacy, age-assurance, and Sweden/EU legal review.
 
 No provider, account, deployment, or paid service is selected or configured by this repository.
+
+
+## Database implementation status
+
+Migration `db/migrations/003_user_roles.sql` defines active role assignments with a partial unique index, assignment/revocation timestamps, and actor references. `src/repositories/roles.ts` provides server-side primitives to list active roles, assign a role, and revoke a role. Assignment and revocation write audit events in the same database transaction.
+
+These primitives are deliberately not connected to HTTP routes. They are not safe to expose until a verified identity is available and the caller is independently authorized to administer roles. Apply migration 003 only after migrations 001 and 002 and after reviewing the target database.
